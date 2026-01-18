@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Heart Disease Prediction</title>
+    <style>
+        body {
+            background-image: url("{{ url_for('static', filename='images/heart_bg.jpg') }}");
+            background-size: cover;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            background-position: center;
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.2); /* semi-transparent */
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            max-width: 500px;
+            margin: 100px auto;
+        }
+
+        h1 {
+            text-align: center;
+    
+            color: white;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+        }
+
+        button {
+            background-color: #ff4b5c;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            background-color: #ff1e3c;
+        }
+
+        .result {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 20px;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .report-link {
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .report-link a {
+            color: #ff4b5c;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <h1>Heart Disease Prediction</h1>
+
+    <div class="form-container">
+        <form method="POST" action="/predict">
+            <input type="text" name="name" placeholder="Patient Name" required>
+            <input type="number" name="age" placeholder="Age" required>
+            <input type="number" name="sex" placeholder="Sex (1=Male, 0=Female)" required>
+            <input type="number" name="cp" placeholder="Chest Pain Type (0-3)" required>
+            <input type="number" name="trestbps" placeholder="Resting Blood Pressure" required>
+            <input type="number" name="chol" placeholder="Cholesterol" required>
+            <input type="number" name="fbs" placeholder="Fasting Blood Sugar (1=True, 0=False)" required>
+            <input type="number" name="restecg" placeholder="Resting ECG Results (0-2)" required>
+            <input type="number" name="thalach" placeholder="Max Heart Rate Achieved" required>
+            <input type="number" name="exang" placeholder="Exercise Induced Angina (1=Yes, 0=No)" required>
+            <input type="number" step="0.1" name="oldpeak" placeholder="Oldpeak (ST depression)" required>
+            <input type="number" name="slope" placeholder="Slope of Peak Exercise ST (0-2)" required>
+            <input type="number" name="ca" placeholder="Number of Major Vessels (0-3)" required>
+            <input type="number" name="thal" placeholder="Thalassemia (1-3)" required>
+
+            <button type="submit">Predict</button>
+        </form>
+
+        {% if result %}
+            <div class="result">{{ result }}</div>
+        {% endif %}
+
+        {% if report_url %}
+            <div class="report-link">
+                <a href="{{ url_for('static', filename='reports/' + report_url.split('/')[-1]) }}" target="_blank">Download Your Report</a>
+            </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,4 @@
+Heart Disease Prediction Report
+--------------------------------
+Input Data: [7.0, 1.0, 0.0, 80.0, 80.0, 0.0, 0.0, 100.0, 0.0, 1.0, 1.0, 1.0, 1.0]
+Prediction: Heart Disease Detected

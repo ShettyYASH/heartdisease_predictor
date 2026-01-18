@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediction Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            text-align: center;
+            padding-top: 100px;
+        }
+        .result {
+            font-size: 30px;
+            margin-bottom: 30px;
+        }
+        .warning {
+            color: red;
+            font-weight: bold;
+            font-size: 24px;
+        }
+        .download {
+            margin-top: 30px;
+            font-size: 18px;
+        }
+        a {
+            color: #007bff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="result">
+    {% if warning %}
+        ⚠️ <span class="warning">{{ result }}</span> ⚠️
+        <p class="warning">Consult a Doctor Immediately!</p>
+    {% else %}
+        ✅ {{ result }}
+    {% endif %}
+</div>
+
+<div class="download">
+    <a href="{{ report_url }}" target="_blank">Download Report (PDF)</a>
+</div>
+
+</body>
+</html>

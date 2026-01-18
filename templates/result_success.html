@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Heart Disease Prediction - Success</title>
+    <style>
+        body {
+            background-color: #4caf50;
+            color: white;
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            padding: 20px;
+        }
+        h1 {
+            font-size: 3rem;
+            font-weight: bold;
+            color: white;
+        }
+        .message {
+            font-size: 1.5rem;
+            margin: 20px 0;
+        }
+        .download-link {
+            font-size: 1.2rem;
+            text-decoration: none;
+            color: yellow;
+            font-weight: bold;
+        }
+        .heart-image {
+            margin: 20px 0;
+            width: 150px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        
+        <h1>No Heart Disease Detected</h1>
+        <p class="message">{{ result }}</p>
+        <p><a href="{{ report_url }}" class="download-link" target="_blank">Download Report</a></p>
+    </div>
+</body>
+</html>
